@@ -1,0 +1,28 @@
+// PIR motion sensor controlling an LED
+const int pirPin = 2;   // PIR OUT pin
+const int ledPin = 8;   // LED (through resistor)
+
+void setup() {
+  pinMode(pirPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  digitalWrite(ledPin, LOW);
+
+  Serial.begin(9600);
+  Serial.println("Warming up PIR sensor (30 seconds)...");
+  delay(30000);          // PIR needs time to stabilise
+  Serial.println("Ready!");
+}
+
+void loop() {
+  int motion = digitalRead(pirPin);
+
+  if (motion == HIGH) {
+    digitalWrite(ledPin, HIGH);   // movement detected -> LED ON
+    Serial.println("Motion detected - LED ON");
+  } else {
+    digitalWrite(ledPin, LOW);    // no movement -> LED OFF
+    Serial.println("No motion - LED OFF");
+  }
+
+  delay(200);
+}
